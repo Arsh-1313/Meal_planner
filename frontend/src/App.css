@@ -1,0 +1,1105 @@
+/* =======================
+   RESET
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+  background: #f4f6fb;
+}
+
+/* =======================
+   APP CONTAINER
+======================= */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =======================
+   NAVBAR FIX
+======================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+/* Prevent navbar wrap */
+.navbar-menu,
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.username {
+  font-weight: 600;
+}
+
+.logout-btn {
+  border: none;
+  background: #111827;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =======================
+   MAIN CONTENT
+======================= */
+.main-content {
+  padding-top: 64px; /* navbar height */
+  width: 100%;
+}
+
+/* =======================
+   PAGE CONTAINER (KEY FIX)
+======================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 20px;
+}
+
+/* =======================
+   AUTH PAGES (LOGIN / REGISTER)
+======================= */
+.login-page,
+.register-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* =======================
+   HOME PAGE FIX
+======================= */
+.hero-section {
+  width: 100%;
+  border-radius: 16px;
+  padding: 40px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+  .navbar-menu {
+    display: none;
+  }
+
+  .container {
+    padding: 20px 16px;
+  }
+}
+
+/* =========================
+   NAVBAR BASE
+========================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  color: #4f46e5;
+}
+
+/* =========================
+   MENU TOGGLE
+========================= */
+
+.mobile-menu-toggle {
+  display: none;
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =========================
+   MENU (DESKTOP)
+========================= */
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.nav-link.active {
+  font-weight: 700;
+}
+
+/* =========================
+   USER SECTION
+========================= */
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =========================
+   AUTH LINKS
+========================= */
+
+.auth-links {
+  display: flex;
+  gap: 12px;
+}
+
+/* =========================
+   MOBILE STYLES
+========================= */
+
+@media (max-width: 900px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .navbar-menu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: white;
+
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 16px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    transform: translateY(-200%);
+    transition: transform 0.3s ease;
+  }
+
+  .navbar-menu.active {
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .user-section {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* ============================
+   HOME PAGE – TYPOGRAPHY FIX
+============================ */
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827; /* DARK */
+  margin-bottom: 16px;
+}
+
+/* ============================
+   QUICK SEARCH
+============================ */
+
+.quick-search-section {
+  margin-top: 48px;
+}
+
+.quick-search-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quick-search-card {
+  background: #111827;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-search-card:hover {
+  background: #1f2937;
+}
+
+/* ============================
+   WHAT YOU CAN DO (FEATURES)
+============================ */
+
+.features-section {
+  margin-top: 64px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  text-decoration: none;
+  color: #111827;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.feature-link {
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+/* ============================
+   QUICK ACTIONS
+============================ */
+
+.quick-actions-section {
+  margin-top: 64px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-lg {
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ============================
+   GENERAL TEXT CONTRAST FIX
+============================ */
+
+p {
+  color: #374151;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  color: #111827;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+/* recipe search */
+
+.recipe-search {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+.search-header {
+  margin-bottom: 2rem;
+}
+
+.search-header h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.search-subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+.search-main-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-icon-container {
+  padding-left: 0.75rem;
+}
+
+.search-icon {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+}
+
+.search-btn {
+  background: var(--primary);
+  color: white;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.search-btn:hover {
+  background: var(--primary-dark);
+}
+
+.clear-search-btn {
+  background: transparent;
+  color: var(--text-muted);
+}
+.search-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-toggle-btn,
+.clear-filters-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.filter-toggle-btn {
+  color: var(--primary);
+}
+
+.clear-filters-btn {
+  color: #ef4444;
+}
+.filter-panel-container {
+  margin-bottom: 2rem;
+}
+.quick-search-section {
+  margin-bottom: 2rem;
+}
+
+.quick-search-section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.quick-search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.quick-search-tag {
+  background: #111;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.search-history-section {
+  margin-bottom: 2rem;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.history-item {
+  background: white;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+
+.history-content {
+  cursor: pointer;
+}
+
+.history-query {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.history-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.remove-history-btn {
+  color: #ef4444;
+}
+.results-header h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.active-filter-badge {
+  background: var(--primary);
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.no-results,
+.welcome-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.no-results h3,
+.welcome-message h3 {
+  font-size: 1.6rem;
+  color: var(--text-dark);
+}
+
+.welcome-tips {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.loading-container {
+  text-align: center;
+  padding: 3rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ================= SEARCH PAGE TEXT FIX ================= */
+
+.recipe-search {
+  color: #0f172a;
+}
+
+/* Main heading */
+.recipe-search h1 {
+  color: #1e293b !important;
+  font-weight: 800;
+}
+
+/* Subtitles */
+.search-subtitle {
+  color: #475569 !important;
+}
+
+/* Section headings */
+.recipe-search h2,
+.recipe-search h3 {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+/* Paragraphs */
+.recipe-search p {
+  color: #475569 !important;
+}
+.search-input {
+  color: #0f172a !important;
+  background: #ffffff !important;
+}
+
+.search-input::placeholder {
+  color: #94a3b8 !important;
+}
+.search-btn,
+.filter-toggle-btn,
+.clear-filters-btn {
+  color: #ffffff !important;
+}
+
+.search-btn {
+  background: #4f46e5 !important;
+}
+
+.filter-toggle-btn {
+  background: #111827 !important;
+}
+
+.clear-filters-btn {
+  background: #ef4444 !important;
+}
+.quick-search-tag {
+  background: #111827 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.active-filter-badge {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+}
+.welcome-message h3 {
+  color: #1e293b !important;
+}
+
+.welcome-message p {
+  color: #475569 !important;
+}
+
+.welcome-tips .tip {
+  color: #334155 !important;
+  background: #f1f5f9;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+}
+::selection {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+
+/* ===============================
+   MEAL PLANNER – CONSOLIDATED CSS
+   =============================== */
+
+.meal-planner {
+  color: #0f172a;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Header ---------- */
+.meal-planner h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Header actions (Generate + Select Week) */
+.meal-planner-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.meal-planner-header button {
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meal-planner-header button:hover {
+  background: #4f46e5;
+}
+
+/* ---------- Calendar ---------- */
+.react-calendar {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.react-calendar * {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.react-calendar__navigation button {
+  font-size: 1rem;
+}
+
+.react-calendar__tile {
+  border-radius: 8px;
+}
+
+.react-calendar__tile--active {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.react-calendar__tile:hover {
+  background: #e0e7ff;
+}
+
+/* ---------- Grid Layout ---------- */
+/* Day | Breakfast | Lunch | Dinner | Snack */
+.meal-planner-grid {
+  display: grid;
+  grid-template-columns: 120px repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Column headers */
+.meal-column-header {
+  font-weight: 700;
+  text-align: center;
+  color: #1e293b;
+}
+
+/* Day labels */
+.meal-day-label {
+  font-weight: 700;
+  color: #1e293b;
+  padding-top: 0.7rem;
+}
+
+/* ---------- Meal Cells ---------- */
+.meal-cell {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-height: 80px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Add Button ---------- */
+.add-meal-btn {
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-meal-btn:hover {
+  background: #4f46e5;
+}
+
+/* ---------- Existing Meal Cards (if present) ---------- */
+.meal-item {
+  background: #eef2ff;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.75rem;
+  color: #1e293b;
+  width: 100%;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .meal-planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-column-header {
+    display: none;
+  }
+
+  .meal-cell {
+    justify-content: space-between;
+  }
+}
+/* ================================
+   FORCE MEAL PLANNER GRID ALIGNMENT
+   ================================ */
+
+.meal-planner {
+  padding-bottom: 3rem;
+}
+
+/* Wrapper that already exists */
+.meal-planner-content {
+  display: grid;
+  grid-template-columns: 140px repeat(4, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* ---------- DAY COLUMN ---------- */
+.meal-planner-days {
+  display: grid;
+  grid-template-rows: repeat(7, 60px);
+  gap: 1rem;
+}
+
+.meal-planner-days div {
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- MEAL COLUMNS ---------- */
+.meal-column {
+  display: grid;
+  grid-template-rows: repeat(7, 60px);
+  gap: 1rem;
+}
+
+/* Column titles */
+.meal-column h4 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1e293b;
+}
+
+/* ---------- MEAL CELL ---------- */
+.meal-slot {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- ADD BUTTON (SINGLE) ---------- */
+.meal-slot button {
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meal-slot button:hover {
+  background: #4f46e5;
+}
+
+/* ---------- HIDE EXTRA ADD BUTTONS ---------- */
+/* Keeps only first button per cell visible */
+.meal-slot button:not(:first-child) {
+  display: none;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 900px) {
+  .meal-planner-content {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-column,
+  .meal-planner-days {
+    grid-template-rows: auto;
+  }
+}
+
+
+/* ===============================
+   AUTH PAGES (LOGIN / REGISTER)
+   =============================== */
+
+.auth-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fb;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
+.auth-card h1,
+.auth-card h2 {
+  color: #111827; /* DARK TEXT FIX */
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* Labels */
+.auth-card label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151; /* FIX INVISIBLE TEXT */
+}
+
+/* Inputs */
+.auth-card input {
+  margin-top: 0;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #ffffff;
+  color: #111827; /* FIX WHITE TEXT */
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card input::placeholder {
+  color: #9ca3af;
+}
+
+.auth-card input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Form spacing */
+.auth-group {
+  margin-bottom: 14px;
+}
+
+/* Primary button */
+.auth-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.35);
+}
+
+/* Links */
+.auth-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #374151;
+}
+
+.auth-footer a {
+  color: #6366f1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Demo credentials */
+.demo-text {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
