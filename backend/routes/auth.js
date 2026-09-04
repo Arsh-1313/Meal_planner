@@ -26,10 +26,10 @@ router.post(
     try {
       const { username, email, password, dietaryRestrictions } = req.body;
 
-      // Check if user exists
-      let user = await User.findOne({ email });
+      // Check if user exists (email or username)
+      let user = await User.findOne({ $or: [{ email }, { username }] });
       if (user) {
-        return res.status(400).json({ message: 'User already exists' });
+        return res.status(400).json({ message: 'User already exists with that email or username' });
       }
 
       // ✅ DO NOT HASH HERE (model handles it)
